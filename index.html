@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stallion King Fleet Display</title>
+<meta name="description" content="Stallion King Logistics fleet: trucks, saloon cars, vans, minivans and dispatch bikes moving across Lagos and Nigeria.">
+<link rel="icon" href="assets/logo-horse.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1b1b1b}
+a{color:#bbb}a:hover{color:#fff}
+.stripe-o{background:repeating-linear-gradient(-55deg,#f5b53a 0 3px,#d9962a 3px 5px)}
+.stripe-r{background:repeating-linear-gradient(-55deg,#f0605d 0 3px,#d24a48 3px 5px)}
+</style>
+<style>
+html,body{margin:0;background:#191919;overflow-x:hidden}
+#stage{width:1440px;height:1080px;transform-origin:top left}
+#wrap{position:relative;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<template id="tpl"><div style="width: 1440px; height: 1080px; box-sizing: border-box; padding: 158px 75px; background: radial-gradient(ellipse at 50% 0%, #262626 0%, #1d1d1d 55%, #191919 100%); font-family: Inter, system-ui, sans-serif; color: #f2f2f2; display: flex; gap: 13px; position: relative">
+
+  <!-- Fleet type selector -->
+  <div style="position: absolute; left: 75px; top: 84px; display: flex; align-items: center; gap: 12px">
+    <img src="assets/logo-horse.png" alt="Stallion King Logistics logo" style="height: 56px; width: auto">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.2px"><span style="color: #e8b84a">Stallion King</span> Fleet Display</h1>
+  </div>
+<div style="position: absolute; right: 75px; top: 950px; display: flex; align-items: center; gap: 18px">
+    <span style="font-size: 13px; color: #a3a3a3">Moving goods or people across Lagos or anywhere in Nigeria? Talk to our dispatch team.</span>
+    <a href="https://wa.me/2348167223971" target="_blank" rel="noopener" aria-label="Chat with Stallion King Logistics on WhatsApp, 0816 722 3971" style="height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 20px 0 16px; border-radius: 12px; background: #25d366; color: #0b2e17; font-size: 14px; font-weight: 600; text-decoration: none">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b2e17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.3-.5-2.4-1.6-2.9-2.9l1-1-1-2z"></path></svg>
+    Chat on WhatsApp
+    <span style="font-weight: 500; opacity: 0.75">0816 722 3971</span>
+  </a>
+  </div>
+  <div role="group" aria-label="Fleet type" style="position: absolute; right: 75px; top: 92px; display: flex; gap: 8px">
+    <sc-for list="{{items}}" as="item" hint-placeholder-count="6">
+      <button data-pick="{{item.id}}" aria-pressed="{{item.pressed}}" style="height: 42px; display: flex; align-items: center; gap: 9px; padding: 0 16px 0 12px; border-radius: 12px; border: 1px solid {{item.border}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{item.fg}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{item.icon}}"></path></svg>
+        {{item.name}}
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- LEFT COLUMN -->
+  <div style="width: 470px; display: flex; flex-direction: column; gap: 13px">
+
+    <!-- On-time delivery -->
+    <section style="height: 332px; box-sizing: border-box; background: #2b2b2b; border-radius: 20px; padding: 20px 18px 14px; display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start">
+        <div>
+          <div style="display: flex; align-items: center; gap: 9px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+            <h2 style="margin: 0; font-size: 16.5px; font-weight: 600; letter-spacing: 0.1px">On-Time Delivery Performance</h2>
+          </div>
+          <p style="margin: 6px 0 0; font-size: 11.5px; color: #a3a3a3">On-time rate, all vehicles, last 7 days</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 11px; color: #6ee39a; background: #26402f; border-radius: 99px; padding: 4px 9px; white-space: nowrap">97.2% on time</span><button aria-label="Refresh" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: #383838; display: grid; place-items: center; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2.2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"></path></svg></button></div>
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: 30px; flex: 1">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 10px; color: #9a9a9a; height: 172px; margin-top: -6px; width: 24px">
+          <span>100</span><span>95</span><span>90</span><span>85</span><span>80</span>
+        </div>
+        <svg viewBox="0 0 400 160" preserveAspectRatio="none" style="width: 402px; height: 160px" role="img" aria-label="On-time delivery rate, last 7 days, between 93 and 99 percent">
+          <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3fc9"></stop><stop offset="1" stop-color="#3a2f6a" stop-opacity="0.85"></stop></linearGradient></defs>
+          <path d="M0,2 L400,2" stroke="#444" stroke-dasharray="3 3" stroke-width="0.8"></path>
+          <path d="M0,159.5 L400,159.5" stroke="#4a4a4a" stroke-dasharray="3 3" stroke-width="0.8"></path>
+          <path fill="url(#pg)" d="M0,160 L0.0,26.1 L5.8,27.3 L11.6,13.1 L17.4,22.8 L23.2,19.1 L29.0,10.9 L34.8,26.1 L40.6,28.9 L46.4,29.7 L52.2,36.2 L58.0,42.9 L63.8,33.4 L69.6,28.8 L75.4,19.4 L81.2,24.2 L87.0,16.3 L92.8,10.3 L98.6,9.3 L104.3,26.2 L110.1,18.9 L115.9,28.7 L121.7,32.2 L127.5,36.3 L133.3,38.4 L139.1,36.2 L144.9,38.7 L150.7,37.9 L156.5,36.0 L162.3,30.7 L168.1,27.4 L173.9,20.0 L179.7,23.2 L185.5,17.3 L191.3,14.7 L197.1,11.4 L202.9,9.6 L208.7,12.1 L214.5,9.4 L220.3,17.9 L226.1,13.0 L231.9,23.6 L237.7,27.0 L243.5,27.0 L249.3,28.5 L255.1,31.5 L260.9,25.5 L266.7,22.5 L272.5,21.6 L278.3,21.5 L284.1,16.7 L289.9,7.9 L295.7,11.7 L301.4,17.0 L307.2,12.8 L313.0,10.9 L318.8,4.7 L324.6,12.5 L330.4,4.4 L336.2,13.7 L342.0,18.3 L347.8,23.1 L353.6,19.1 L359.4,26.8 L365.2,31.6 L371.0,27.7 L376.8,26.9 L382.6,18.0 L388.4,19.8 L394.2,28.3 L400.0,8.5 L400,160 Z"></path>
+        </svg>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding: 0 12px 0 46px; font-size: 11px; color: #c4c4c4">
+        <span>8 <span style="color: #7d7d7d">Tue</span></span><span>9 <span style="color: #7d7d7d">Wed</span></span><span>10 <span style="color: #7d7d7d">Thu</span></span><span>11 <span style="color: #7d7d7d">Fri</span></span><span>12 <span style="color: #7d7d7d">Sat</span></span><span>13 <span style="color: #7d7d7d">Sun</span></span><span>14 <span style="color: #7d7d7d">Mon</span></span>
+      </div>
+    </section>
+
+    <!-- Vehicle card -->
+    <section style="height: 419px; box-sizing: border-box; background: #2b2b2b; border-radius: 20px; padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: flex-start; gap: 14px; position: relative; height: 54px">
+        <sc-if value="{{isTruck}}" hint-placeholder-val="true"><img src="assets/truck-thumb.png" alt="Truck" style="width: 50px; height: 39px; object-fit: contain; margin-top: 6px"></sc-if>
+        <sc-if value="{{notTruck}}" hint-placeholder-val="false"><span style="width: 50px; height: 44px; border-radius: 10px; background: #222; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{cur.icon}}"></path></svg></span></sc-if>
+        <div>
+          <div style="display: flex; align-items: center; gap: 9px">
+            <h2 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: 0.3px">{{cur.plate}}</h2>
+            <span style="font-size: 9.5px; color: #6ee39a; background: #26402f; border-radius: 99px; padding: 3px 7px">Active</span>
+            <span style="display: flex; align-items: center; gap: 4px; font-size: 9.5px; color: #e8c57a; background: #3f3520; border-radius: 99px; padding: 3px 8px"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#e8c57a" stroke-width="2.4" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{cur.coverage}}</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M4 16V4h12"></path></svg>
+          </div>
+          <p style="margin: 8px 0 0; font-size: 12px; color: #a3a3a3">{{cur.model}}</p>
+        </div>
+        <button aria-label="Close" style="position: absolute; right: 0; top: 0; background: none; border: 0; padding: 6px; cursor: pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+      </div>
+
+      <div style="background: #222; border-radius: 12px; padding: 14px 13px; display: flex; flex-direction: column; gap: 11px">
+        <div style="display: flex; justify-content: space-between; font-size: 12px">
+          <span style="font-weight: 600">{{cur.route}}</span>
+          <span style="font-weight: 600">{{cur.total}} km <span style="color: #8c8c8c; font-weight: 400; margin-left: 4px">{{cur.trip}}%</span></span>
+        </div>
+        <div style="height: 6px; border-radius: 99px; background: #4b3c1f; overflow: hidden"><div class="stripe-o" style="width: {{cur.trip}}%; height: 100%; border-radius: 99px"></div></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px">
+          <span style="display: flex; align-items: center; gap: 7px; font-weight: 500"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Est. Time to Arrival (ETA): {{cur.eta}}</span>
+          <span style="font-weight: 600">{{cur.left}} km <span style="color: #8c8c8c; font-weight: 400; margin-left: 4px">Distance remaining</span></span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px">
+        <!-- Speed gauge -->
+        <div style="flex: 1; height: 190px; background: #222; border-radius: 12px; padding: 14px 13px; box-sizing: border-box; position: relative">
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #bdbdbd">Speed <span style="font-size: 9.5px; color: {{tagFg}}; background: {{tagBg}}; border-radius: 99px; padding: 3px 7px">{{cur.tag}}</span></div>
+          <svg width="150" height="122" viewBox="0 0 140 114" style="position: absolute; left: 33px; top: 34px" aria-hidden="true">
+            <defs><linearGradient id="sg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4ade80"></stop><stop offset="0.45" stop-color="#facc15"></stop><stop offset="0.75" stop-color="#fb923c"></stop><stop offset="1" stop-color="#ef4444"></stop></linearGradient></defs>
+            <path d="M30.4,107.6 A56,56 0 1 1 109.6,107.6" fill="none" stroke="#3b3b3b" stroke-width="6" stroke-linecap="round"></path>
+            <path d="M30.4,107.6 A56,56 0 1 1 121.4,45.8" fill="none" stroke="url(#sg)" stroke-width="6" stroke-linecap="round"></path>
+            <path d="M37.5,100.5 L41.7,96.3 M32.8,95.0 L35.2,93.3 M29.0,88.9 L31.7,87.5 M26.3,82.2 L29.1,81.3 M24.6,75.2 L27.5,74.7 M24.0,68.0 L30.0,68.0 M24.6,60.8 L27.5,61.3 M26.3,53.8 L29.1,54.7 M29.0,47.1 L31.7,48.5 M32.8,41.0 L35.2,42.7 M37.5,35.5 L41.7,39.7 M43.0,30.8 L44.7,33.2 M49.1,27.0 L50.5,29.7 M55.8,24.3 L56.7,27.1 M62.8,22.6 L63.3,25.5 M70.0,22.0 L70.0,28.0 M77.2,22.6 L76.7,25.5 M84.2,24.3 L83.3,27.1 M90.9,27.0 L89.5,29.7 M97.0,30.8 L95.3,33.2 M102.5,35.5 L98.3,39.7 M107.2,41.0 L104.8,42.7 M111.0,47.1 L108.3,48.5 M113.7,53.8 L110.9,54.7 M115.4,60.8 L112.5,61.3 M116.0,68.0 L110.0,68.0 M115.4,75.2 L112.5,74.7 M113.7,82.2 L110.9,81.3 M111.0,88.9 L108.3,87.5 M107.2,95.0 L104.8,93.3 M102.5,100.5 L98.3,96.3" stroke="#d0d0d0" stroke-width="0.9"></path>
+            <g font-size="6.5" fill="#bdbdbd" text-anchor="middle" font-family="Inter, sans-serif"><text x="47.4" y="92.8">0</text><text x="38" y="70.2">25</text><text x="47.4" y="47.6">50</text><text x="70" y="38.2">75</text><text x="92.6" y="47.6">100</text><text x="102" y="70.2">125</text><text x="92.6" y="92.8">150</text></g>
+            <path d="M70,68 L{{nx}},{{ny}}" stroke="#f2f2f2" stroke-width="3" stroke-linecap="round"></path>
+            <circle cx="70" cy="68" r="4.5" fill="#f2f2f2"></circle>
+          </svg>
+          <div style="position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 17px; font-weight: 600">{{cur.speed}} km/h</div>
+        </div>
+        <!-- Fuel -->
+        <div style="flex: 1; height: 190px; background: #222; border-radius: 12px; padding: 14px 13px; box-sizing: border-box; position: relative">
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #bdbdbd">Fuel level <span style="font-size: 9.5px; color: #f5c04a; background: #3f3520; border-radius: 99px; padding: 3px 7px">{{cur.fuel}}%</span></div>
+          <svg width="148" height="148" viewBox="0 0 148 148" style="position: absolute; left: 36px; top: 34px" aria-hidden="true">
+            <defs><clipPath id="fc"><circle cx="74" cy="74" r="66"></circle></clipPath></defs>
+            <circle cx="74" cy="74" r="71" fill="none" stroke="#4a4a4a" stroke-width="1.6" stroke-dasharray="1 3.2"></circle>
+            <circle cx="74" cy="74" r="66" fill="#262626"></circle>
+            <g clip-path="url(#fc)"><g transform="translate(0 {{waveDy}})">
+              <path d="M0,104 C30,88 60,92 84,104 C108,116 128,108 148,98 L148,300 L0,300 Z" fill="#6a5631"></path>
+              <path d="M0,118 C28,110 56,102 90,104 C116,106 134,100 148,94 L148,300 L0,300 Z" fill="#f5b53a"></path>
+            </g></g>
+          </svg>
+          <div style="position: absolute; left: 0; right: 0; top: 68px; display: flex; flex-direction: column; align-items: center; gap: 7px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M7 8h5M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"></path></svg>
+            <span style="font-size: 19px; font-weight: 600; background: rgba(20,20,20,0.72); border-radius: 8px; padding: 1px 8px">{{cur.litres}} L</span>
+            <span style="display: flex; align-items: center; gap: 4px; font-size: 10px; color: #cfcfcf; background: #3a3a3a; border-radius: 99px; padding: 3px 9px"><svg width="8" height="10" viewBox="0 0 12 20" fill="none" stroke="#cfcfcf" stroke-width="2" aria-hidden="true"><path d="M4 12V3a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"></path></svg>{{cur.temp}}°C</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: #4a3e28; border-radius: 10px; height: 38px; display: flex; align-items: center; gap: 11px; padding: 0 14px; font-size: 13px">
+        <svg width="15" height="14" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1L23 21H1Z" fill="#f5b53a"></path><path d="M12 8v6M12 16.5v1.5" stroke="#2b2b2b" stroke-width="2.4" stroke-linecap="round"></path></svg>
+        <span><strong style="font-weight: 600">{{cur.brk}}:</strong> <span style="color: #d4cbbb">{{cur.brkText}}</span></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div style="width: 806px; display: flex; flex-direction: column; gap: 13px">
+
+    <!-- Cargo layout -->
+    <section style="height: 601px; box-sizing: border-box; background: #2b2b2b; border-radius: 20px; padding: 4px; display: flex; flex-direction: column">
+      <div style="padding: 16px 16px 0">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>
+            <h2 style="margin: 0; font-size: 16.5px; font-weight: 600">Cargo Layout</h2>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: #e4e4e4; background: {{loadBg}}; border-radius: 99px; padding: 5px 10px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{loadDot}}"></span>{{loadText}}</span>
+          </div>
+          <button aria-label="Refresh" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: #383838; display: grid; place-items: center; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2.2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"></path></svg></button>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 12px; height: 56px">
+          <div style="flex: 1; display: flex; justify-content: space-between; align-items: flex-start; padding-right: 18px">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2" aria-hidden="true"><path d="M5 9h14l1 12H4z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>{{cur.w}} <span style="color: #9a9a9a; font-weight: 400">/ {{cur.wMax}} kg</span></div>
+              <div style="font-size: 12px; color: #a3a3a3; margin-top: 8px">Weight capacity</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 3px">
+              <span style="font-size: 8.5px; color: #cfcfcf; background: #3d3d3d; border-radius: 99px; padding: 2px 6px">{{wPct}}%</span>
+              <div style="width: 68px; height: 5px; border-radius: 99px; background: #4b3c1f; overflow: hidden"><div class="stripe-o" style="width: {{wPct}}%; height: 100%"></div></div>
+            </div>
+          </div>
+          <div style="width: 1px; height: 42px; background: #444"></div>
+          <div style="flex: 1; display: flex; justify-content: space-between; align-items: flex-start; padding-left: 18px; padding-right: 12px">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><svg width="14" height="12" viewBox="0 0 24 20" fill="none" stroke="#e8e8e8" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="10" rx="1"></rect><path d="M6 5v4M10 5v4M14 5v4M18 5v4"></path></svg>{{cur.v}} <span style="color: #9a9a9a; font-weight: 400">/ {{cur.vMax}} m³</span></div>
+              <div style="font-size: 12px; color: #a3a3a3; margin-top: 8px">Volume capacity</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 3px">
+              <span style="font-size: 8.5px; color: #cfcfcf; background: #3d3d3d; border-radius: 99px; padding: 2px 6px">{{vPct}}%</span>
+              <div style="width: 68px; height: 5px; border-radius: 99px; background: #4b3c1f; overflow: hidden"><div class="{{vClass}}" style="width: {{vPct}}%; height: 100%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="flex: 1; margin-top: 10px; border-radius: 16px; overflow: hidden; position: relative; background: #3a3a3a">
+        <sc-if value="{{isTruck}}" hint-placeholder-val="true"><img src="assets/truck.png" alt="3D truck with cargo layout" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+        <sc-if value="{{isCar}}" hint-placeholder-val="false"><img src="assets/saloon-car.png" alt="Saloon car" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+        <sc-if value="{{isDispatch}}" hint-placeholder-val="false"><img src="assets/dispatch-bike.png" alt="Dispatch bike" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+        <sc-if value="{{isVan}}" hint-placeholder-val="false"><img src="assets/van.png" alt="Van" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+        <sc-if value="{{isMinivan}}" hint-placeholder-val="false"><div style="position: absolute; inset: 0; background: #363636; color: #8a8a8a; font-size: 13px; display: grid; place-items: center">Minivan render</div></sc-if>
+        <div style="position: absolute; right: 15px; top: 15px; display: flex; flex-direction: column; gap: 12px">
+          <button aria-label="Zoom in" style="width: 38px; height: 38px; border-radius: 50%; border: 0; background: #4a4a4a; display: grid; place-items: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f2f2f2" stroke-width="2.4" aria-hidden="true"><path d="M12 4v16M4 12h16"></path></svg></button>
+          <button aria-label="Zoom out" style="width: 38px; height: 38px; border-radius: 50%; border: 0; background: #4a4a4a; display: grid; place-items: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f2f2f2" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16"></path></svg></button>
+        </div>
+        <div style="position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: #2f2f2f; border-radius: 99px; padding: 6px 12px">
+          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="3.5" aria-hidden="true"><path d="M15 4l-8 8 8 8"></path></svg>
+          <span style="width: 3px; height: 3px; border-radius: 50%; background: #777"></span>
+          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="3.5" aria-hidden="true"><path d="M9 4l8 8-8 8"></path></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom row -->
+    <div style="display: flex; gap: 13px; height: 150px">
+      <section style="width: 600px; box-sizing: border-box; background: #2b2b2b; border-radius: 20px; padding: 18px 18px 16px; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="display: flex; align-items: flex-start; gap: 19px; position: relative">
+          <sc-if value="{{isTruck}}" hint-placeholder-val="true"><img src="assets/driver.png" alt="Marcus Johnson" style="width: 46px; height: 46px; border-radius: 6px; object-fit: cover"></sc-if><sc-if value="{{notTruck}}" hint-placeholder-val="false"><span style="width: 46px; height: 46px; border-radius: 6px; background: #3a3a3a; display: grid; place-items: center; font-size: 15px; font-weight: 600; color: #e8e8e8">{{cur.initials}}</span></sc-if>
+          <div>
+            <div style="display: flex; align-items: center; gap: 9px"><h2 style="margin: 0; font-size: 16.5px; font-weight: 600">{{cur.driver}}</h2><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 15l6-6M10 9h5v5"></path></svg></div>
+            <p style="margin: 8px 0 0; font-size: 12px; color: #a3a3a3">Assigned Driver · {{cur.licence}}</p>
+          </div>
+          <span style="position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: #e4e4e4; background: #253444; border-radius: 99px; padding: 5px 10px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #5ab2f2"></span>Driving</span>
+        </div>
+        <div style="display: flex">
+          <div style="flex: 1; border-right: 1px solid #3f3f3f">
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{cur.hToday}}h</div>
+            <div style="font-size: 11.5px; color: #a3a3a3; margin-top: 6px">Hours Today</div>
+          </div>
+          <div style="flex: 1; border-right: 1px solid #3f3f3f; padding-left: 20px">
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{cur.hWeek}}h</div>
+            <div style="font-size: 11.5px; color: #a3a3a3; margin-top: 6px">This Week</div>
+          </div>
+          <div style="flex: 1; padding-left: 20px">
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z" fill="#f2f2f2"></path></svg>{{cur.rating}}/5.0</div>
+            <div style="font-size: 11.5px; color: #a3a3a3; margin-top: 6px">Rating</div>
+          </div>
+        </div>
+      </section>
+
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 13px">
+        <section style="flex: 1; background: #2b2b2b; border-radius: 14px; padding: 13px 16px; box-sizing: border-box">
+          <div style="font-size: 11.5px; color: #a3a3a3">Avg speed</div>
+          <div style="display: flex; align-items: center; gap: 7px; margin-top: 8px">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="2" aria-hidden="true"><path d="M3.5 17a9 9 0 1 1 17 0z"></path><path d="M12 14l4-4"></path></svg>
+            <span style="font-size: 14px; font-weight: 600">{{cur.avg}} km/h</span>
+            <span style="font-size: 8.5px; color: #cfcfcf; background: #3d3d3d; border-radius: 99px; padding: 2px 6px">{{avgTag}}</span>
+          </div>
+        </section>
+        <section style="flex: 1; background: #2b2b2b; border-radius: 14px; padding: 11px 16px 8px; box-sizing: border-box">
+          <div style="font-size: 11.5px; color: #a3a3a3">Fuel level</div>
+          <div style="display: flex; align-items: center; gap: 7px; margin-top: 5px">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="2" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M7 8h5M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"></path></svg>
+            <span style="font-size: 14px; font-weight: 600">{{cur.litres}} L</span>
+            <span style="font-size: 8.5px; color: #cfcfcf; background: #3d3d3d; border-radius: 99px; padding: 2px 6px">{{cur.fuel}}%</span>
+          </div>
+          <div style="height: 4px; border-radius: 99px; background: #3f3232; margin-top: 6px; overflow: hidden"><div style="width: {{cur.fuel}}%; height: 100%; background: {{fuelBar}}; border-radius: 99px"></div></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div></template>
+<script>
+const TPL = document.getElementById('tpl').innerHTML;
+const comp = { state: {}, setState(p){ Object.assign(this.state,p); render(); },
+renderVals(){
+const V = [
+{ id: 'truck', name: 'Truck', short: 'Heavy cargo', plate: 'KTU-482-XA', model: 'Volvo FH16 · 2023 · V001', icon: 'M2 6h12v10H2z M14 9.5h4l3 3V16h-7z M4 18a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0 M15.5 18a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0' },
+{ id: 'car', name: 'Saloon car', short: 'Passenger', plate: 'KJA-482-LG', model: 'Hyundai Elantra · 2024 · V014', icon: 'M3 15v-3l2.5-5h13l2.5 5v3z M3 12h18 M5 15v2.5h2.5V15 M16.5 15v2.5H19V15' },
+{ id: 'dispatch', name: 'Dispatch bike', short: 'Last-mile delivery', plate: 'APP-306-RX', model: 'Bajaj Boxer 150 · 2024 · V033', icon: 'M2.5 16.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M15.5 16.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M5.5 16.5l3.5-5h6l3.5 5 M2 5h7v5H2z M15 11.5l1.5-4h3' },
+{ id: 'van', name: 'Van', short: 'Medium cargo', plate: 'EKY-725-TL', model: 'Mercedes-Benz Sprinter · 2023 · V041', icon: 'M2 6h13l5 4.5V16H2z M15 6v4.5h5 M4.5 16.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0 M14 16.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0' },
+{ id: 'minivan', name: 'Minivan', short: 'People & parcels', plate: 'FKJ-563-AB', model: 'Toyota Sienna · 2021 · V052', icon: 'M2 15.5v-4L5 7h10l5 4v4.5z M2 11.5h18 M9 7v4.5 M4 16a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0 M14.5 16a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0' }
+];
+const DATA = {"truck": {"route": "Lagos → Kano", "total": 1040, "trip": 72, "eta": "~5h 30m", "left": "291", "speed": 58, "tag": "Within limit", "fuel": 64, "litres": "256", "temp": 31, "brk": "Next break", "brkText": "30 min in 1h 30m (8h driving limit)", "w": "13 000", "wMax": "20 000", "wn": 13000, "wm": 20000, "v": "68", "vMax": "68", "vn": 68, "vm": 68, "driver": "Marcus Johnson", "initials": "MJ", "licence": "Class G · LAG-88421", "hToday": "6.5", "hWeek": "34", "rating": "4.9", "avg": 54, "coverage": "Nationwide"}, "car": {"route": "Lagos → Benin City", "total": 315, "trip": 45, "eta": "~2h 50m", "left": "173", "speed": 88, "tag": "Within limit", "fuel": 72, "litres": "43.2", "temp": 30, "brk": "Next break", "brkText": "15 min in 1h 45m", "w": "220", "wMax": "450", "wn": 220, "wm": 450, "v": "0.42", "vMax": "0.49", "vn": 0.42, "vm": 0.49, "driver": "Chinedu Okafor", "initials": "CO", "licence": "Class E · LAG-51734", "hToday": "4.2", "hWeek": "27", "rating": "4.9", "avg": 68, "coverage": "Lagos to all states"}, "dispatch": {"route": "Surulere → Ikoyi", "total": 16, "trip": 38, "eta": "~25m", "left": "9.9", "speed": 38, "tag": "Within limit", "fuel": 81, "litres": "8.9", "temp": 32, "brk": "Next break", "brkText": "20 min in 50m", "w": "22", "wMax": "35", "wn": 22, "wm": 35, "v": "0.09", "vMax": "0.10", "vn": 0.09, "vm": 0.1, "driver": "Ibrahim Musa", "initials": "IM", "licence": "Class A · LAG-66215", "hToday": "5.2", "hWeek": "31", "rating": "4.8", "avg": 29, "coverage": "Within Lagos"}, "van": {"route": "Lagos → Port Harcourt", "total": 620, "trip": 55, "eta": "~4h 45m", "left": "279", "speed": 74, "tag": "Within limit", "fuel": 58, "litres": "43.5", "temp": 31, "brk": "Next break", "brkText": "20 min in 1h 10m", "w": "1 150", "wMax": "1 500", "wn": 1150, "wm": 1500, "v": "10.5", "vMax": "14", "vn": 10.5, "vm": 14, "driver": "Emeka Nwosu", "initials": "EN", "licence": "Class E · LAG-74208", "hToday": "5.8", "hWeek": "33", "rating": "4.8", "avg": 60, "coverage": "Lagos to all states"}, "minivan": {"route": "Lagos → Ibadan", "total": 130, "trip": 80, "eta": "~30m", "left": "26", "speed": 72, "tag": "Within limit", "fuel": 66, "litres": "46.2", "temp": 30, "brk": "Next break", "brkText": "15 min in 2h 10m", "w": "380", "wMax": "600", "wn": 380, "wm": 600, "v": "1.9", "vMax": "2.6", "vn": 1.9, "vm": 2.6, "driver": "Segun Adeyemi", "initials": "SA", "licence": "Class E · LAG-19563", "hToday": "3.6", "hWeek": "24", "rating": "4.9", "avg": 55, "coverage": "Lagos to all states"}};
+const s = this.state || {};
+const sel = s.sel || 'truck';
+const cur = Object.assign({}, V.find((v) => v.id === sel), DATA[sel]);
+const a = (225 - 270 * Math.min(cur.speed, 150) / 150) * Math.PI / 180;
+const wPct = Math.round(100 * cur.wn / cur.wm), vPct = Math.round(100 * cur.vn / cur.vm);
+const full = vPct >= 95;
+const high = cur.tag === 'High';
+return {
+cur, wPct, vPct,
+nx: (70 + 30 * Math.cos(a)).toFixed(1), ny: (68 - 30 * Math.sin(a)).toFixed(1),
+tagFg: '#6ee39a', tagBg: '#26402f',
+waveDy: Math.round(140 - 132 * cur.fuel / 100 - 103),
+loadText: full ? 'Fully loaded' : 'Partially loaded', loadDot: full ? '#f0605d' : '#f5b53a', loadBg: full ? '#3d2c2c' : '#3f3520',
+vClass: full ? 'stripe-r' : 'stripe-o',
+avgTag: 'On schedule',
+fuelBar: cur.fuel < 35 ? '#f0605d' : '#f5b53a',
+isTruck: sel === 'truck', notTruck: sel !== 'truck',
+isCar: sel === 'car', isDispatch: sel === 'dispatch', isVan: sel === 'van', isMinivan: sel === 'minivan',
+items: V.map((v) => ({ ...v, pressed: v.id === sel ? 'true' : 'false', bg: v.id === sel ? '#f2f2f2' : '#2b2b2b', fg: v.id === sel ? '#1b1b1b' : '#e8e8e8', border: v.id === sel ? '#f2f2f2' : '#3a3a3a', pick: () => this.setState({ sel: v.id }) }))
+};
+} };
+function get(o,path){ return path.split('.').reduce((a,k)=>a==null?a:a[k],o); }
+function fill(str,ctx){ return str.replace(/\{\{\s*([\w.$]+)\s*\}\}/g,(m,p)=>{ if(p==='true')return 'true'; if(p==='false')return 'false'; const v=get(ctx,p); return v==null?'':String(v);}); }
+function render(){
+  const vals = comp.renderVals();
+  let h = TPL.replace(/<sc-for list="\{\{\s*(\w+)\s*\}\}" as="(\w+)"[^>]*>([\s\S]*?)<\/sc-for>/g,(m,list,as,inner)=>vals[list].map(it=>fill(inner,Object.assign({},vals,{[as]:it}))).join(''));
+  h = h.replace(/<sc-if value="\{\{\s*([\w.]+)\s*\}\}"[^>]*>([\s\S]*?)<\/sc-if>/g,(m,c,inner)=>get(vals,c)?inner:'');
+  h = fill(h,vals);
+  document.getElementById('stage').innerHTML = h;
+  const byId = {}; vals.items.forEach(i=>byId[i.id]=i);
+  document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>byId[b.dataset.pick].pick()));
+}
+function fit(){ const s=Math.min(1,window.innerWidth/1440); const st=document.getElementById('stage'); st.style.transform='scale('+s+')'; const w=document.getElementById('wrap'); w.style.width=(1440*s)+'px'; w.style.height=(1080*s)+'px'; }
+window.addEventListener('resize',fit);
+render(); fit();
+</script>
+</body>
+</html>
